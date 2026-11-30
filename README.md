@@ -51,7 +51,9 @@ Bu klasörü GitHub'da yeni bir repoya push'la (`.env` zaten `.gitignore`'da).
    | `PAYLOAD_SECRET` | `openssl rand -hex 32` çıktısı (yereldekinden farklı olsun) |
 
 3. **Deploy**.
-4. Proje → **Storage → Create → Blob** → projeye bağla. Bu, `BLOB_READ_WRITE_TOKEN` değişkenini otomatik ekler.
+4. Proje → **Storage → Create → Blob** → erişim: **Public** (Private depo Payload ile çalışmaz) → projeye bağla.
+   Settings → Environment Variables'da `BLOB_READ_WRITE_TOKEN` olduğunu kontrol et; yoksa deponun
+   sayfasından bir read-write token oluşturup bu adla elle ekle.
    Sonra **Deployments → Redeploy** (görsel yükleme ancak bundan sonra çalışır).
 5. `https://<proje>.vercel.app/admin` → ilk Yönetici hesabını oluştur.
 
